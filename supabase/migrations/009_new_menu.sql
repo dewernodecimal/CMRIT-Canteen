@@ -36,8 +36,10 @@ DO $$ BEGIN
   ALTER TYPE item_category ADD VALUE IF NOT EXISTS 'fruits';
 EXCEPTION WHEN duplicate_object THEN null; END $$;
 
--- 2. Remove old seed data (only menu_items, keeps orders/transactions)
-DELETE FROM menu_items;
+-- 2. Hide old items so they don't appear on the menu.
+--    We cannot DELETE them because order_items rows still reference them (FK constraint).
+--    Setting is_available = false keeps history intact.
+UPDATE menu_items SET is_available = false, current_stock = 0;
 
 -- 3. Insert new Chef Cafe menu items (prices in paise, stock cap = 100 default)
 INSERT INTO menu_items (name, description, price, category, daily_stock_cap, current_stock, is_available) VALUES
