@@ -78,7 +78,7 @@ export default function MenuGrid({
     <div className="space-y-5">
       {/* Search */}
       <Input
-        placeholder="Search for samosa, coffee, biryani..."
+        placeholder="Search for sandwich, maggi, burger..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
         icon={<Search className="w-4 h-4" />}

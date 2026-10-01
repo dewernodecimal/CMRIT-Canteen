@@ -2,7 +2,19 @@
 // CMRIT Canteen — Shared Type Definitions
 // ============================================================
 
-export type ItemCategory = 'snacks' | 'meals' | 'beverages' | 'desserts' | 'sandwiches' | 'burgers' | 'maggi' | 'milkshakes' | 'snacks_refreshers' | 'juices';
+export type ItemCategory =
+  | 'sandwiches'
+  | 'burgers'
+  | 'maggi'
+  | 'juices'
+  | 'milkshakes'
+  | 'rolls'
+  | 'snacks_refreshers'
+  | 'fruits'
+  | 'snacks'
+  | 'meals'
+  | 'beverages'
+  | 'desserts';
 
 export type OrderStatus =
   | 'pending_payment'
